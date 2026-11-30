@@ -517,28 +517,38 @@ function initContactForm() {
     if (submitLabel) submitLabel.textContent = 'Enviando...';
 
     try {
+      const formData = new FormData();
+      formData.append('name', name);
+      formData.append('email', email);
+      formData.append('assunto', subject);
+      formData.append('mensagem', message);
+      formData.append('_subject', `[Portfólio] ${subject}`);
+      formData.append('_template', 'table');
+      formData.append('_captcha', 'false');
+
       const response = await fetch(ENDPOINT, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json'
         },
-        body: JSON.stringify({
-          name,
-          email,
-          assunto: subject,
-          mensagem: message,
-          _subject: `[Portfólio] ${subject}`,
-          _template: 'table',
-          _captcha: 'false'
-        })
+        body: formData
       });
 
       const data = await response.json().catch(() => ({}));
       const isSuccess = response.ok && (data.success === true || data.success === 'true');
+      const serverMsg = typeof data.message === 'string' ? data.message : '';
+
+      if (serverMsg.toLowerCase().includes('activat')) {
+        setStatus(
+          'info',
+          'Ativação pendente: o FormSubmit enviou um e-mail de confirmação para <strong>pedrovictorbahiapinheiro19@gmail.com</strong>. Clique em <strong>Activate Form</strong> (confira também o Spam) e teste novamente!'
+        );
+        showToast('Confira seu Gmail para ativar o formulário!');
+        return;
+      }
 
       if (!isSuccess) {
-        throw new Error(data.message || 'Falha ao enviar a mensagem.');
+        throw new Error(serverMsg || 'Falha ao enviar a mensagem.');
       }
 
       form.reset();
@@ -547,10 +557,11 @@ function initContactForm() {
         'Mensagem enviada com sucesso! Obrigado pelo contato — vou responder no seu e-mail em breve.'
       );
       showToast('Mensagem enviada direto para o e-mail de Pedro!');
-    } catch {
+    } catch (err) {
+      const detail = err instanceof Error && err.message ? ` (${err.message})` : '';
       setStatus(
         'error',
-        `Não foi possível enviar automaticamente agora. Você pode <a href="${mailtoUrl}">enviar pelo seu app de e-mail</a> ou copiar: <strong>${RECIPIENT}</strong>.`
+        `Não foi possível enviar automaticamente agora${detail}. Você pode <a href="${mailtoUrl}">enviar pelo seu app de e-mail</a> ou copiar: <strong>${RECIPIENT}</strong>.`
       );
       showToast('Erro no envio automático — alternativa disponível abaixo.');
     } finally {
