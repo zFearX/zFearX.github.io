@@ -749,15 +749,27 @@ ul {
 }
 
 .highlight-pill__icon {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: rgba(99, 102, 241, 0.16);
-  border: 1px solid rgba(129, 140, 248, 0.22);
-  font-size: 1rem;
+  background: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(129, 140, 248, 0.28);
+  color: var(--accent-indigo-light);
   flex-shrink: 0;
+}
+
+.highlight-pill__icon--cyan {
+  background: rgba(34, 211, 238, 0.12);
+  border-color: rgba(34, 211, 238, 0.3);
+  color: var(--accent-cyan);
+}
+
+.highlight-pill__icon--indigo {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(129, 140, 248, 0.32);
+  color: var(--accent-indigo-light);
 }
 
 .highlight-pill strong {
