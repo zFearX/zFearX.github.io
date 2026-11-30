@@ -1,0 +1,571 @@
+/* =========================================================
+   PEDRO VICTOR BAHIA — PORTFÓLIO INTERATIVO
+   ========================================================= */
+
+document.addEventListener('DOMContentLoaded', () => {
+  initHeaderAndScroll();
+  initMobileMenu();
+  initCursorSpotlight();
+  initTypingEffect();
+  initCodeTabs();
+  initScrollReveal();
+  initScrollSpy();
+  initProjectFilters();
+  initProjectModal();
+  initCopyEmail();
+  initContactForm();
+  initCurrentYear();
+});
+
+/* ---------------------------------------------------------
+   DADOS DOS PROJETOS (edite aqui para atualizar o modal!)
+   --------------------------------------------------------- */
+const PROJECTS_DATA = {
+  'fear-ai-remote': {
+    category: 'Destaque • IA & Software',
+    badgeClass: 'badge--cyan',
+    title: 'FearAI Remote',
+    subtitle: 'Controle remoto seguro do PC via celular fora da rede Wi-Fi + Assistente de IA & Voz',
+    image: 'assets/project-fearai-remote.png',
+    imageAlt: 'Interface web/mobile real do FearAI Remote',
+    description:
+      'Plataforma autoral com aplicativo desktop Windows (PySide6) e cliente web/mobile que transmite a tela do computador em tempo real e permite controlar mouse, teclado e automações direto pelo celular — mesmo fora da mesma rede Wi-Fi — utilizando Tailscale Serve (HTTPS) e uma arquitetura própria de relay com QR Code de uso único e criptografia ponta a ponta (E2EE).',
+    highlights: [
+      'Dashboard desktop em PySide6 com métricas reais de CPU, RAM e rede, histórico em SQLite e botão de emergência ("PARAR TUDO")',
+      'Transmissão de tela adaptativa via WebSocket autenticado + controle real no Windows via Win32 SendInput com revisão local',
+      'Acesso externo fora da LAN sem abrir portas no roteador (Tailscale HTTPS + relay próprio com QR Code e E2EE)',
+      'Assistente de voz pt-BR offline (Vosk + SAPI) e automações com IA mediante consentimento e permissões granulares'
+    ],
+    tags: ['Python', 'PySide6', 'FastAPI', 'WebSockets', 'JavaScript', 'SQLite', 'Tailscale', 'Vosk (IA)'],
+    repoUrl: 'https://github.com/zFearX'
+  },
+  'bella-gata': {
+    category: 'Web • Full-Stack',
+    badgeClass: 'badge--indigo',
+    title: 'Projeto Bella Gata',
+    subtitle: 'Loja virtual de maquiagem e sistema de agendamento de studio',
+    image: 'assets/project-bella-gata.png',
+    imageAlt: 'Página inicial real do site Bella Gata Beleza e Estética',
+    description:
+      'Plataforma web completa desenvolvida para a marca Bella Gata, unindo e-commerce de produtos de beleza e agendamento de serviços no studio. O projeto combina uma vitrine responsiva moderna em Vue 3 + Vite com uma API REST em Node.js, Express e MySQL.',
+    highlights: [
+      'Vitrine responsiva em Vue 3 + Vite com catálogo filtrável, busca, favoritos, tema claro/escuro e fluxo de conta do cliente',
+      'Painel administrativo completo para gerenciar produtos, estoque, pedidos, promoções, banners, notificações e agenda',
+      'Backend em Node.js + Express + MySQL com autenticação JWT e recuperação de senha via e-mail (Nodemailer)',
+      'Integração preparada para pagamentos online com Checkout Pro do Mercado Pago e webhooks'
+    ],
+    tags: ['Vue 3', 'Vite', 'HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express', 'MySQL', 'Mercado Pago'],
+    repoUrl: 'https://github.com/zFearX'
+  },
+  'the-shaft': {
+    category: 'Game Dev • Roblox',
+    badgeClass: 'badge--violet',
+    title: 'The Shaft',
+    subtitle: 'Experiência interativa desenvolvida na plataforma Roblox com Lua',
+    image: null,
+    imageAlt: '',
+    description:
+      'Jogo desenvolvido no Roblox Studio utilizando Lua, unindo criatividade, lógica de programação voltada para games e ambientação imersiva. O projeto exercita controle de eventos, interações em tempo real e design de experiência do jogador.',
+    highlights: [
+      'Scripts de mecânicas e interações criados em Lua no Roblox Studio',
+      'Construção de ambientação imersiva voltada para engajamento do jogador',
+      'Aplicação prática de lógica orientada a eventos e estados de jogo'
+    ],
+    tags: ['Lua', 'Roblox Studio', 'Game Design', 'Lógica de Programação'],
+    repoUrl: 'https://github.com/zFearX'
+  }
+};
+
+/* ---------------------------------------------------------
+   1. HEADER COM BLUR & BOTÃO VOLTAR AO TOPO
+   --------------------------------------------------------- */
+function initHeaderAndScroll() {
+  const header = document.getElementById('header');
+  const backToTop = document.getElementById('backToTop');
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    header?.classList.toggle('is-scrolled', y > 24);
+    backToTop?.classList.toggle('is-visible', y > 480);
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  backToTop?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+/* ---------------------------------------------------------
+   2. MENU MOBILE
+   --------------------------------------------------------- */
+function initMobileMenu() {
+  const toggle = document.getElementById('menuToggle');
+  const menu = document.getElementById('mobileMenu');
+  if (!toggle || !menu) return;
+
+  const setOpen = (open) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    menu.hidden = !open;
+  };
+
+  toggle.addEventListener('click', () => {
+    const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+    setOpen(!isExpanded);
+  });
+
+  menu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) setOpen(false);
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768 && !menu.hidden) setOpen(false);
+  });
+}
+
+/* ---------------------------------------------------------
+   3. BRILHO SUTIL SEGUINDO O CURSOR
+   --------------------------------------------------------- */
+function initCursorSpotlight() {
+  const spotlight = document.getElementById('cursorSpotlight');
+  if (!spotlight) return;
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      spotlight.style.setProperty('--mouse-x', `${e.clientX}px`);
+      spotlight.style.setProperty('--mouse-y', `${e.clientY}px`);
+    },
+    { passive: true }
+  );
+}
+
+/* ---------------------------------------------------------
+   4. EFEITO DE DIGITAÇÃO NO HERO
+   --------------------------------------------------------- */
+function initTypingEffect() {
+  const el = document.getElementById('heroTyped');
+  if (!el) return;
+
+  const phrases = [
+    'Interfaces Modernas',
+    'Inteligência Artificial',
+    'Cyber Security',
+    'Aplicações Web & Games'
+  ];
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = phrases[0];
+    return;
+  }
+
+  let phraseIndex = 0;
+  let charIndex = phrases[0].length;
+  let isDeleting = false;
+
+  const tick = () => {
+    const current = phrases[phraseIndex];
+
+    if (isDeleting) {
+      charIndex--;
+      el.textContent = current.slice(0, charIndex);
+    } else {
+      charIndex++;
+      el.textContent = current.slice(0, charIndex);
+    }
+
+    let delay = isDeleting ? 42 : 78;
+
+    if (!isDeleting && charIndex === current.length) {
+      delay = 1900;
+      isDeleting = true;
+    } else if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+      delay = 340;
+    }
+
+    window.setTimeout(tick, delay);
+  };
+
+  window.setTimeout(() => {
+    isDeleting = true;
+    tick();
+  }, 2200);
+}
+
+/* ---------------------------------------------------------
+   5. ABAS DO CARD DE CÓDIGO NO HERO
+   --------------------------------------------------------- */
+function initCodeTabs() {
+  const tabs = document.querySelectorAll('[data-code-tab]');
+  const panels = document.querySelectorAll('[data-code-panel]');
+  if (!tabs.length) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.codeTab;
+
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+
+      panels.forEach((panel) => {
+        panel.classList.toggle('is-active', panel.dataset.codePanel === target);
+      });
+    });
+  });
+}
+
+/* ---------------------------------------------------------
+   6. REVEAL SUAVE AO ROLAR A PÁGINA
+   --------------------------------------------------------- */
+function initScrollReveal() {
+  const elements = document.querySelectorAll('.reveal');
+  if (!elements.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    elements.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  elements.forEach((el) => observer.observe(el));
+}
+
+/* ---------------------------------------------------------
+   7. SCROLLSPY NA NAVEGAÇÃO
+   --------------------------------------------------------- */
+function initScrollSpy() {
+  const navLinks = Array.from(document.querySelectorAll('.nav__link'));
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if (!sections.length) return;
+
+  const updateActiveLink = () => {
+    const scrollPos = window.scrollY + window.innerHeight * 0.35;
+    let activeId = null;
+
+    for (const section of sections) {
+      if (scrollPos >= section.offsetTop) {
+        activeId = `#${section.id}`;
+      }
+    }
+
+    if (window.scrollY < 160) {
+      activeId = null;
+    }
+
+    navLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.getAttribute('href') === activeId);
+    });
+  };
+
+  window.addEventListener('scroll', updateActiveLink, { passive: true });
+  updateActiveLink();
+}
+
+/* ---------------------------------------------------------
+   8. FILTRO DE PROJETOS POR CATEGORIA
+   --------------------------------------------------------- */
+function initProjectFilters() {
+  const buttons = document.querySelectorAll('[data-filter]');
+  const cards = document.querySelectorAll('#projectsGrid .project-card');
+  if (!buttons.length || !cards.length) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+
+      buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+
+      cards.forEach((card) => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('is-hidden', !match);
+        if (match) {
+          card.classList.add('is-visible');
+        }
+      });
+    });
+  });
+}
+
+/* ---------------------------------------------------------
+   9. MODAL DE DETALHES DOS PROJETOS
+   --------------------------------------------------------- */
+function initProjectModal() {
+  const modal = document.getElementById('projectModal');
+  if (!modal) return;
+
+  const modalCategory = document.getElementById('modalCategory');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalSubtitle = document.getElementById('modalSubtitle');
+  const modalMedia = document.getElementById('modalMedia');
+  const modalImage = document.getElementById('modalImage');
+  const modalDescription = document.getElementById('modalDescription');
+  const modalHighlights = document.getElementById('modalHighlights');
+  const modalTags = document.getElementById('modalTags');
+  const modalRepoLink = document.getElementById('modalRepoLink');
+
+  let lastFocused = null;
+
+  const openModal = (projectId) => {
+    const project = PROJECTS_DATA[projectId];
+    if (!project) return;
+
+    lastFocused = document.activeElement;
+
+    modalCategory.textContent = project.category;
+    modalCategory.className = `badge ${project.badgeClass}`;
+    modalTitle.textContent = project.title;
+    modalSubtitle.textContent = project.subtitle;
+    modalDescription.textContent = project.description;
+
+    if (modalMedia && modalImage) {
+      if (project.image) {
+        modalImage.src = project.image;
+        modalImage.alt = project.imageAlt || project.title;
+        modalMedia.hidden = false;
+      } else {
+        modalMedia.hidden = true;
+        modalImage.removeAttribute('src');
+      }
+    }
+
+    modalHighlights.innerHTML = '';
+    project.highlights.forEach((item) => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      modalHighlights.appendChild(li);
+    });
+
+    modalTags.innerHTML = '';
+    project.tags.forEach((tag) => {
+      const li = document.createElement('li');
+      li.textContent = tag;
+      modalTags.appendChild(li);
+    });
+
+    modalRepoLink.href = project.repoUrl;
+
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.modal__close')?.focus();
+  };
+
+  const closeModal = () => {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocused && typeof lastFocused.focus === 'function') {
+      lastFocused.focus();
+    }
+  };
+
+  document.querySelectorAll('[data-open-project]').forEach((btn) => {
+    btn.addEventListener('click', () => openModal(btn.dataset.openProject));
+  });
+
+  modal.querySelectorAll('[data-close-modal]').forEach((el) => {
+    el.addEventListener('click', closeModal);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+}
+
+/* ---------------------------------------------------------
+   10. COPIAR E-MAIL + TOAST
+   --------------------------------------------------------- */
+let toastTimer = null;
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.add('is-visible');
+
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    toast.classList.remove('is-visible');
+  }, 3000);
+}
+
+function initCopyEmail() {
+  document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const email = btn.dataset.copyEmail;
+      if (!email) return;
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const temp = document.createElement('textarea');
+          temp.value = email;
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          temp.remove();
+        }
+        showToast('E-mail copiado para a área de transferência!');
+      } catch {
+        showToast('E-mail: ' + email);
+      }
+    });
+  });
+}
+
+/* ---------------------------------------------------------
+   11. FORMULÁRIO DE CONTATO (ENVIO DIRETO VIA FORMSUBMIT)
+   --------------------------------------------------------- */
+function initContactForm() {
+  const form = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('contactSubmitBtn');
+  const submitLabel = document.getElementById('contactSubmitLabel');
+  const statusEl = document.getElementById('formStatus');
+  if (!form) return;
+
+  const RECIPIENT = 'pedrovictorbahiapinheiro19@gmail.com';
+  const ENDPOINT = `https://formsubmit.co/ajax/${RECIPIENT}`;
+
+  const setStatus = (type, html) => {
+    if (!statusEl) return;
+    statusEl.className = `form-status form-status--${type}`;
+    statusEl.innerHTML = html;
+    statusEl.hidden = false;
+  };
+
+  const clearStatus = () => {
+    if (!statusEl) return;
+    statusEl.hidden = true;
+    statusEl.innerHTML = '';
+  };
+
+  const buildMailtoUrl = (name, email, subject, message) => {
+    const body = `Olá Pedro!\n\nNome: ${name}\nE-mail: ${email}\n\nMensagem:\n${message}`;
+    return `mailto:${RECIPIENT}?subject=${encodeURIComponent(`[Portfólio] ${subject}`)}&body=${encodeURIComponent(body)}`;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearStatus();
+
+    // Proteção anti-spam (honeypot)
+    if (form._honey && form._honey.value.trim() !== '') {
+      form.reset();
+      return;
+    }
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const subject = form.subject.value.trim();
+    const message = form.message.value.trim();
+
+    if (!name || !email || !subject || !message) {
+      setStatus('error', 'Por favor, preencha todos os campos antes de enviar.');
+      showToast('Preencha todos os campos antes de enviar.');
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      setStatus('error', 'Informe um endereço de e-mail válido.');
+      form.email.focus();
+      return;
+    }
+
+    const mailtoUrl = buildMailtoUrl(name, email, subject, message);
+
+    // FormSubmit exige origem http:// ou https:// (site publicado ou servidor local)
+    if (window.location.protocol === 'file:') {
+      setStatus(
+        'info',
+        `O envio direto pelo navegador funciona quando o site está publicado online (GitHub Pages / Netlify). Enquanto testa pelo arquivo local, <a href="${mailtoUrl}">clique aqui para enviar pelo seu app de e-mail</a>.`
+      );
+      showToast('Envio direto ativo assim que publicar online!');
+      return;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitLabel) submitLabel.textContent = 'Enviando...';
+
+    try {
+      const response = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          assunto: subject,
+          mensagem: message,
+          _subject: `[Portfólio] ${subject}`,
+          _template: 'table',
+          _captcha: 'false'
+        })
+      });
+
+      const data = await response.json().catch(() => ({}));
+      const isSuccess = response.ok && (data.success === true || data.success === 'true');
+
+      if (!isSuccess) {
+        throw new Error(data.message || 'Falha ao enviar a mensagem.');
+      }
+
+      form.reset();
+      setStatus(
+        'success',
+        'Mensagem enviada com sucesso! Obrigado pelo contato — vou responder no seu e-mail em breve.'
+      );
+      showToast('Mensagem enviada direto para o e-mail de Pedro!');
+    } catch {
+      setStatus(
+        'error',
+        `Não foi possível enviar automaticamente agora. Você pode <a href="${mailtoUrl}">enviar pelo seu app de e-mail</a> ou copiar: <strong>${RECIPIENT}</strong>.`
+      );
+      showToast('Erro no envio automático — alternativa disponível abaixo.');
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitLabel) submitLabel.textContent = 'Enviar mensagem';
+    }
+  });
+}
+
+/* ---------------------------------------------------------
+   12. ANO ATUAL NO FOOTER
+   --------------------------------------------------------- */
+function initCurrentYear() {
+  const yearEl = document.getElementById('currentYear');
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+}

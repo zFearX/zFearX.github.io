@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedro Victor Bahia — Desenvolvedor Front-end</title>
+  <meta
+    name="description"
+    content="Portfólio de Pedro Victor Bahia — Desenvolvedor Front-end, estudante de Análise e Desenvolvimento de Sistemas (SENAI), entusiasta de Inteligência Artificial e Cyber Security."
+  />
+  <meta name="author" content="Pedro Victor Bahia" />
+  <meta property="og:title" content="Pedro Victor Bahia — Desenvolvedor Front-end" />
+  <meta
+    property="og:description"
+    content="Projetos em Front-end, Inteligência Artificial, aplicações web e games. Conheça o trabalho de Pedro Victor Bahia."
+  />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon SVG inline -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090a0f'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%236366f1' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='%23f8fafc'%3EPV%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Fundo ambiente sutil -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--primary" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--secondary" aria-hidden="true"></div>
+  <div class="cursor-spotlight" id="cursorSpotlight" aria-hidden="true"></div>
+
+  <!-- Navegação -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="brand" aria-label="Voltar ao início">
+        <span class="brand__mark">PV</span>
+        <span class="brand__text">Pedro Victor<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li><a href="#sobre" class="nav__link">Sobre</a></li>
+          <li><a href="#trajetoria" class="nav__link">Trajetória</a></li>
+          <li><a href="#skills" class="nav__link">Skills</a></li>
+          <li><a href="#projetos" class="nav__link">Projetos</a></li>
+          <li><a href="#contato" class="nav__link">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <a
+          href="assets/Curriculo-Pedro-Victor-Bahia.pdf"
+          download="Curriculo-Pedro-Victor-Bahia.pdf"
+          class="btn btn--sm btn--ghost header__cv"
+        >
+          Currículo PDF
+        </a>
+        <a href="#contato" class="btn btn--sm btn--primary header__cta">Falar comigo</a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav aria-label="Menu mobile">
+        <ul class="mobile-menu__list">
+          <li><a href="#sobre" class="mobile-menu__link">01. Sobre</a></li>
+          <li><a href="#trajetoria" class="mobile-menu__link">02. Trajetória</a></li>
+          <li><a href="#skills" class="mobile-menu__link">03. Skills</a></li>
+          <li><a href="#projetos" class="mobile-menu__link">04. Projetos</a></li>
+          <li><a href="#contato" class="mobile-menu__link">05. Contato</a></li>
+        </ul>
+        <div class="mobile-menu__actions">
+          <a
+            href="assets/Curriculo-Pedro-Victor-Bahia.pdf"
+            download="Curriculo-Pedro-Victor-Bahia.pdf"
+            class="btn btn--ghost btn--full"
+          >
+            Baixar Currículo (PDF)
+          </a>
+          <a href="#contato" class="btn btn--primary btn--full mobile-menu__cta">Vamos conversar</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio">
+      <div class="container hero__grid">
+        <div class="hero__content reveal">
+          <div class="status-pill">
+            <img
+              src="assets/pedro.jpg"
+              alt="Pedro Victor Bahia"
+              class="status-pill__avatar"
+            />
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span>Estagiário de TI • Lauro de Freitas, BA</span>
+          </div>
+
+          <h1 class="hero__title">
+            Olá, eu sou<br />
+            <span class="text-gradient">Pedro Victor Bahia</span>
+          </h1>
+
+          <p class="hero__role">
+            <span class="mono-accent">&gt;</span>
+            Desenvolvedor Front-end
+            <span class="hero__role-sep">•</span>
+            <span class="hero__typed" id="heroTyped">Interfaces Modernas</span><span class="cursor-blink" aria-hidden="true">_</span>
+          </p>
+
+          <p class="hero__description">
+            Apaixonado por tecnologia, aprendizado constante e desafios reais. Construo interfaces
+            rápidas e experiências digitais marcantes, unindo desenvolvimento web,
+            <strong>Inteligência Artificial</strong> e <strong>Cyber Security</strong>.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#projetos" class="btn btn--primary btn--lg">
+              <span>Explorar projetos</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a
+              href="assets/Curriculo-Pedro-Victor-Bahia.pdf"
+              download="Curriculo-Pedro-Victor-Bahia.pdf"
+              class="btn btn--ghost btn--lg"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" x2="12" y1="15" y2="3"></line>
+              </svg>
+              <span>Baixar Currículo</span>
+            </a>
+          </div>
+
+          <div class="hero__socials">
+            <a
+              href="https://github.com/zFearX"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-chip"
+              aria-label="GitHub de Pedro Victor"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0.297C5.37 0.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+              </svg>
+              <span>@zFearX</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/pedro-victor-bahia-pinheiro-3b1025374/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-chip"
+              aria-label="LinkedIn de Pedro Victor"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <button
+              type="button"
+              class="social-chip"
+              data-copy-email="pedrovictorbahiapinheiro19@gmail.com"
+              aria-label="Copiar e-mail de contato"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>Copiar e-mail</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cartão interativo estilo IDE -->
+        <div class="hero__visual reveal reveal--delay">
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__dots" aria-hidden="true">
+                <span class="dot dot--red"></span>
+                <span class="dot dot--yellow"></span>
+                <span class="dot dot--green"></span>
+              </div>
+              <div class="code-card__tabs" role="tablist" aria-label="Arquivos de perfil">
+                <button
+                  type="button"
+                  class="code-tab is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-code-tab="profile"
+                >
+                  pedro.config.js
+                </button>
+                <button
+                  type="button"
+                  class="code-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-code-tab="focus"
+                >
+                  roadmap.json
+                </button>
+              </div>
+            </div>
+
+            <div class="code-card__body">
+              <pre class="code-panel is-active" data-code-panel="profile"><code><span class="c-kw">const</span> <span class="c-var">developer</span> <span class="c-op">=</span> <span class="c-br">{</span>
+  <span class="c-prop">nome</span>: <span class="c-str">"Pedro Victor Bahia"</span>,
+  <span class="c-prop">cargo</span>: <span class="c-str">"Desenvolvedor Front-end"</span>,
+  <span class="c-prop">local</span>: <span class="c-str">"Lauro de Freitas, BA"</span>,
+  <span class="c-prop">estagio</span>: <span class="c-str">"TI @ Secretaria de Saúde"</span>,
+  <span class="c-prop">formacao</span>: <span class="c-str">"ADS — SENAI (4º sem.)"</span>,
+  <span class="c-prop">stack</span>: <span class="c-br">[</span>
+    <span class="c-str">"HTML"</span>, <span class="c-str">"CSS"</span>, <span class="c-str">"JavaScript"</span>,
+    <span class="c-str">"Node.js"</span>, <span class="c-str">"Python"</span>, <span class="c-str">"Lua"</span>
+  <span class="c-br">]</span>,
+  <span class="c-prop">mindset</span>: <span class="c-str">"Aprender todo dia"</span>
+<span class="c-br">}</span>;</code></pre>
+
+              <pre class="code-panel" data-code-panel="focus"><code><span class="c-br">{</span>
+  <span class="c-prop">"areasEmFoco"</span>: <span class="c-br">[</span>
+    <span class="c-str">"Front-end &amp; UI Engineering"</span>,
+    <span class="c-str">"Inteligência Artificial (SENAI 20h)"</span>,
+    <span class="c-str">"Cyber Security"</span>
+  <span class="c-br">]</span>,
+  <span class="c-prop">"projetosAtivos"</span>: <span class="c-num">3</span>,
+  <span class="c-prop">"disponivelParaDesafios"</span>: <span class="c-kw">true</span>,
+  <span class="c-prop">"objetivo"</span>: <span class="c-str">"Unir código, design e IA"</span>
+<span class="c-br">}</span></code></pre>
+            </div>
+
+            <div class="code-card__footer">
+              <span class="code-status">
+                <span class="code-status__pulse"></span>
+                Pronto para novos projetos
+              </span>
+              <span class="code-lang">UTF-8 • PT-BR</span>
+            </div>
+          </div>
+
+          <!-- Destaques abaixo do card de código -->
+          <div class="hero__highlights">
+            <div class="highlight-pill">
+              <span class="highlight-pill__icon" aria-hidden="true">⚡</span>
+              <div>
+                <strong>IA &amp; Cyber Security</strong>
+                <span>Estudo contínuo</span>
+              </div>
+            </div>
+
+            <div class="highlight-pill">
+              <span class="highlight-pill__icon" aria-hidden="true">🎓</span>
+              <div>
+                <strong>SENAI • ADS</strong>
+                <span>4º Semestre</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#sobre" class="scroll-indicator" aria-label="Rolar para a seção Sobre">
+        <span class="scroll-indicator__mouse"></span>
+      </a>
+    </section>
+
+    <!-- ================= SOBRE ================= -->
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">01 // SOBRE MIM</span>
+          <h2 class="section-title">Movido por curiosidade, código limpo e vontade de evoluir todos os dias.</h2>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__text card reveal">
+            <div class="about__intro-row">
+              <div class="about__avatar about__avatar--photo">
+                <img
+                  src="assets/pedro.jpg"
+                  alt="Foto de Pedro Victor Bahia"
+                />
+              </div>
+              <div class="about__intro-meta">
+                <h3 class="about__name">Pedro Victor Bahia</h3>
+                <p class="about__sub">Desenvolvedor Front-end • Lauro de Freitas, BA</p>
+                <div class="about__cv-links">
+                  <a href="curriculo.html" class="about__cv-link">Visualizar currículo ↗</a>
+                  <span>•</span>
+                  <a
+                    href="assets/Curriculo-Pedro-Victor-Bahia.pdf"
+                    download="Curriculo-Pedro-Victor-Bahia.pdf"
+                    class="about__cv-link"
+                  >
+                    Baixar PDF ↓
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <p>
+              Sou um desenvolvedor muito dedicado aos estudos e que busca diariamente novos projetos
+              para transformar teoria em prática e fortalecer meu portfólio. Gosto de encarar
+              problemas complexos, investigar como as coisas funcionam por baixo dos panos e criar
+              soluções úteis e bem acabadas.
+            </p>
+            <p>
+              Atualmente, atuo como <strong>estagiário de TI na Secretaria de Saúde de Lauro de Freitas (BA)</strong>
+              e estou concluindo o <strong>4º semestre do curso técnico em Análise e Desenvolvimento de Sistemas no SENAI</strong>.
+            </p>
+            <p>
+              Além do foco em Front-end e desenvolvimento web, venho expandindo meus horizontes com
+              estudos em <strong>Cyber Security</strong> e <strong>Inteligência Artificial</strong> — área na qual já
+              concluí uma formação de 20 horas pelo SENAI e pretendo continuar me especializando
+              para construir aplicações preparadas para o futuro.
+            </p>
+          </div>
+
+          <div class="bento-stats reveal reveal--delay">
+            <article class="bento-card">
+              <span class="bento-card__label">Atuação atual</span>
+              <h3 class="bento-card__value">Estágio em TI</h3>
+              <p class="bento-card__desc">Secretaria de Saúde — Lauro de Freitas, BA</p>
+            </article>
+
+            <article class="bento-card">
+              <span class="bento-card__label">Formação técnica</span>
+              <h3 class="bento-card__value">4º Semestre</h3>
+              <p class="bento-card__desc">Análise e Desenvolvimento de Sistemas no SENAI</p>
+            </article>
+
+            <article class="bento-card">
+              <span class="bento-card__label">Especialização</span>
+              <h3 class="bento-card__value">Cyber Security</h3>
+              <p class="bento-card__desc">Curso em andamento focado em segurança digital</p>
+            </article>
+
+            <article class="bento-card bento-card--accent">
+              <span class="bento-card__label">Visão de futuro</span>
+              <h3 class="bento-card__value">IA • 20h SENAI</h3>
+              <p class="bento-card__desc">Aplicando Inteligência Artificial em projetos reais</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRAJETÓRIA ================= -->
+    <section class="section section--alt" id="trajetoria">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">02 // TRAJETÓRIA &amp; FORMAÇÃO</span>
+          <h2 class="section-title">Experiência prática e base técnica em constante evolução.</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card card">
+              <div class="timeline__meta">
+                <span class="badge badge--emerald">Atual</span>
+                <span class="timeline__place">Lauro de Freitas, BA</span>
+              </div>
+              <h3 class="timeline__title">Estagiário de Tecnologia da Informação</h3>
+              <p class="timeline__org">Secretaria de Saúde de Lauro de Freitas</p>
+              <p class="timeline__desc">
+                Vivência prática no ambiente de TI do setor público, atuando na resolução de
+                demandas técnicas do dia a dia, apoio operacional e aprimoramento constante em
+                infraestrutura e suporte.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card card">
+              <div class="timeline__meta">
+                <span class="badge badge--indigo">4º Semestre • Em conclusão</span>
+                <span class="timeline__place">SENAI</span>
+              </div>
+              <h3 class="timeline__title">Técnico em Análise e Desenvolvimento de Sistemas</h3>
+              <p class="timeline__org">SENAI</p>
+              <p class="timeline__desc">
+                Formação voltada para lógica de programação, desenvolvimento web, arquitetura de
+                software, banco de dados e boas práticas de engenharia para projetos reais.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card card">
+              <div class="timeline__meta">
+                <span class="badge badge--cyan">Em andamento</span>
+                <span class="timeline__place">Formação Complementar</span>
+              </div>
+              <h3 class="timeline__title">Curso de Cyber Security</h3>
+              <p class="timeline__org">Segurança da Informação &amp; Redes</p>
+              <p class="timeline__desc">
+                Estudo contínuo de fundamentos de segurança ofensiva e defensiva, proteção de
+                aplicações e boas práticas para desenvolver sistemas mais seguros desde o código.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card card">
+              <div class="timeline__meta">
+                <span class="badge badge--violet">Concluído • 20h</span>
+                <span class="timeline__place">SENAI</span>
+              </div>
+              <h3 class="timeline__title">Inteligência Artificial</h3>
+              <p class="timeline__org">SENAI</p>
+              <p class="timeline__desc">
+                Imersão nos conceitos e aplicações práticas de IA, servindo de base para integração
+                de recursos inteligentes em projetos próprios como o Fear AI Remote.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">03 // STACK &amp; TECNOLOGIAS</span>
+          <h2 class="section-title">Ferramentas que utilizo para tirar ideias do papel.</h2>
+        </div>
+
+        <div class="skills__grid">
+          <!-- HTML -->
+          <article class="skill-card card reveal">
+            <div class="skill-card__top">
+              <span class="skill-icon skill-icon--html" aria-hidden="true">&lt;/&gt;</span>
+              <span class="skill-card__cat">Front-end</span>
+            </div>
+            <h3 class="skill-card__name">HTML5</h3>
+            <p class="skill-card__desc">
+              Estruturação semântica, acessível e otimizada para SEO em sites e aplicações web.
+            </p>
+          </article>
+
+          <!-- CSS -->
+          <article class="skill-card card reveal">
+            <div class="skill-card__top">
+              <span class="skill-icon skill-icon--css" aria-hidden="true">#</span>
+              <span class="skill-card__cat">Front-end</span>
+            </div>
+            <h3 class="skill-card__name">CSS3</h3>
+            <p class="skill-card__desc">
+              Layouts responsivos com Grid e Flexbox, animações suaves e interfaces modernas.
+            </p>
+          </article>
+
+          <!-- JavaScript -->
+          <article class="skill-card card reveal">
+            <div class="skill-card__top">
+              <span class="skill-icon skill-icon--js" aria-hidden="true">JS</span>
+              <span class="skill-card__cat">Linguagem</span>
+            </div>
+            <h3 class="skill-card__name">JavaScript</h3>
+            <p class="skill-card__desc">
+              Interatividade avançada no navegador, manipulação de DOM, consumo de APIs e lógica assíncrona.
+            </p>
+          </article>
+
+          <!-- Node.js -->
+          <article class="skill-card card reveal">
+            <div class="skill-card__top">
+              <span class="skill-icon skill-icon--node" aria-hidden="true">JS</span>
+              <span class="skill-card__cat">Back-end</span>
+            </div>
+            <h3 class="skill-card__name">Node.js</h3>
+            <p class="skill-card__desc">
+              Criação de servidores, comunicação em tempo real, automações e integração com APIs de IA.
+            </p>
+          </article>
+
+          <!-- Python -->
+          <article class="skill-card card reveal">
+            <div class="skill-card__top">
+              <span class="skill-icon skill-icon--py" aria-hidden="true">Py</span>
+              <span class="skill-card__cat">Automação &amp; IA</span>
+            </div>
+            <h3 class="skill-card__name">Python</h3>
+            <p class="skill-card__desc">
+              Scripts versáteis, automação de tarefas, experimentação com IA e ferramentas de segurança.
+            </p>
+          </article>
+
+          <!-- Lua -->
+          <article class="skill-card card reveal">
+            <div class="skill-card__top">
+              <span class="skill-icon skill-icon--lua" aria-hidden="true">Lua</span>
+              <span class="skill-card__cat">Game Dev</span>
+            </div>
+            <h3 class="skill-card__name">Lua / Roblox</h3>
+            <p class="skill-card__desc">
+              Desenvolvimento de mecânicas de gameplay, sistemas interativos e scripts no Roblox Studio.
+            </p>
+          </article>
+        </div>
+
+        <!-- Faixa de áreas de estudo -->
+        <div class="interest-bar card reveal">
+          <div class="interest-bar__label">Ecossistema &amp; Estudos:</div>
+          <div class="interest-bar__tags">
+            <span class="tech-pill">Vue 3 &amp; Vite</span>
+            <span class="tech-pill">Express &amp; FastAPI</span>
+            <span class="tech-pill">MySQL &amp; SQLite</span>
+            <span class="tech-pill">WebSockets</span>
+            <span class="tech-pill">Inteligência Artificial</span>
+            <span class="tech-pill">Cyber Security</span>
+            <span class="tech-pill">Git &amp; GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJETOS ================= -->
+    <section class="section section--alt" id="projetos">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <span class="section-tag">04 // PROJETOS EM DESTAQUE</span>
+            <h2 class="section-title">Projetos construídos na prática.</h2>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filtrar projetos por categoria">
+            <button type="button" class="filter-btn is-active" data-filter="all">Todos</button>
+            <button type="button" class="filter-btn" data-filter="ia">IA &amp; Software</button>
+            <button type="button" class="filter-btn" data-filter="web">Web / Front-end</button>
+            <button type="button" class="filter-btn" data-filter="games">Games</button>
+          </div>
+        </div>
+
+        <div class="projects__grid" id="projectsGrid">
+          <!-- PROJETO 1: FEAR AI REMOTE (Destaque) -->
+          <article class="project-card project-card--featured card reveal" data-category="ia">
+            <button
+              type="button"
+              class="project-preview project-preview--shot project-preview--remote"
+              data-open-project="fear-ai-remote"
+              aria-label="Abrir detalhes do projeto FearAI Remote"
+            >
+              <div class="preview-badge-live">
+                <span class="live-dot"></span>
+                <span>Tela Real • Acesso Externo E2EE + IA</span>
+              </div>
+              <div class="browser-frame">
+                <div class="browser-frame__bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <small>FearAI Remote — Cliente Web &amp; Mobile</small>
+                </div>
+                <img
+                  src="assets/project-fearai-remote.png"
+                  alt="Interface real do projeto FearAI Remote mostrando pareamento seguro, acesso pessoal e botão de parada de emergência"
+                  loading="lazy"
+                />
+              </div>
+            </button>
+
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="badge badge--cyan">Destaque • IA &amp; Software</span>
+                <span class="project-card__num">01</span>
+              </div>
+              <h3 class="project-card__title">FearAI Remote</h3>
+              <p class="project-card__desc">
+                Plataforma completa de compartilhamento de tela e controle remoto do PC via celular,
+                funcionando mesmo fora da mesma rede Wi-Fi (via Tailscale HTTPS e relay próprio com
+                QR Code e criptografia ponta a ponta), com dashboard desktop em PySide6 e assistente
+                de voz/automação com IA integrada.
+              </p>
+
+              <ul class="project-card__tags">
+                <li>Python</li>
+                <li>PySide6</li>
+                <li>FastAPI</li>
+                <li>WebSockets</li>
+                <li>JavaScript</li>
+                <li>IA / Vosk</li>
+              </ul>
+
+              <div class="project-card__actions">
+                <button
+                  type="button"
+                  class="btn btn--primary btn--sm"
+                  data-open-project="fear-ai-remote"
+                >
+                  Ver detalhes
+                </button>
+                <a
+                  href="https://github.com/zFearX"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--ghost btn--sm"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJETO 2: PROJETO BELLA GATA -->
+          <article class="project-card card reveal" data-category="web">
+            <button
+              type="button"
+              class="project-preview project-preview--shot project-preview--bella"
+              data-open-project="bella-gata"
+              aria-label="Abrir detalhes do Projeto Bella Gata"
+            >
+              <div class="browser-frame">
+                <div class="browser-frame__bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <small>bellagata — E-commerce &amp; Studio</small>
+                </div>
+                <img
+                  src="assets/project-bella-gata.png"
+                  alt="Interface real do site Bella Gata Beleza e Estética"
+                  loading="lazy"
+                />
+              </div>
+            </button>
+
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="badge badge--indigo">Web • Full-Stack</span>
+                <span class="project-card__num">02</span>
+              </div>
+              <h3 class="project-card__title">Projeto Bella Gata</h3>
+              <p class="project-card__desc">
+                Loja virtual de maquiagem e sistema de agendamento de studio desenvolvido para
+                empresa do ramo de beleza, com vitrine responsiva em Vue 3, API REST em Node.js +
+                MySQL, autenticação JWT, painel administrativo e Checkout Pro via Mercado Pago.
+              </p>
+
+              <ul class="project-card__tags">
+                <li>Vue 3</li>
+                <li>Vite</li>
+                <li>Node.js</li>
+                <li>Express</li>
+                <li>MySQL</li>
+              </ul>
+
+              <div class="project-card__actions">
+                <button
+                  type="button"
+                  class="btn btn--primary btn--sm"
+                  data-open-project="bella-gata"
+                >
+                  Ver detalhes
+                </button>
+                <a
+                  href="https://github.com/zFearX"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--ghost btn--sm"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJETO 3: THE SHAFT (ROBLOX) -->
+          <article class="project-card card reveal" data-category="games">
+            <div class="project-preview project-preview--shaft" aria-hidden="true">
+              <div class="mockup-shaft">
+                <div class="shaft-beam"></div>
+                <div class="shaft-hud">
+                  <span class="shaft-badge">ROBLOX EXPERIENCE</span>
+                  <strong>THE SHAFT</strong>
+                  <div class="shaft-bar">
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="badge badge--violet">Game Dev • Roblox</span>
+                <span class="project-card__num">03</span>
+              </div>
+              <h3 class="project-card__title">The Shaft</h3>
+              <p class="project-card__desc">
+                Jogo desenvolvido na plataforma Roblox utilizando Lua, explorando ambientação
+                imersiva, sistemas de gameplay personalizados e lógica de interação criada sob
+                medida no Roblox Studio.
+              </p>
+
+              <ul class="project-card__tags">
+                <li>Lua</li>
+                <li>Roblox Studio</li>
+                <li>Game Logic</li>
+              </ul>
+
+              <div class="project-card__actions">
+                <button
+                  type="button"
+                  class="btn btn--primary btn--sm"
+                  data-open-project="the-shaft"
+                >
+                  Ver detalhes
+                </button>
+                <a
+                  href="https://github.com/zFearX"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--ghost btn--sm"
+                >
+                  Perfil GitHub ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="projects__more reveal">
+          <p>Quer acompanhar mais códigos, experimentos e repositórios?</p>
+          <a
+            href="https://github.com/zFearX"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--ghost"
+          >
+            Ver todos os repositórios no GitHub ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTATO ================= -->
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">05 // CONTATO</span>
+          <h2 class="section-title">Vamos tirar uma ideia do papel ou conversar sobre oportunidades?</h2>
+        </div>
+
+        <div class="contact__grid">
+          <div class="contact__info reveal">
+            <p class="contact__lead">
+              Estou aberto a projetos freelance, colaborações em tecnologia, vagas de estágio ou
+              desenvolvimento Front-end e trocas sobre IA e Cyber Security. Fique à vontade para
+              me chamar por qualquer um dos canais abaixo.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-item card">
+                <div class="contact-item__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <div class="contact-item__content">
+                  <span class="contact-item__label">E-mail</span>
+                  <a
+                    href="mailto:pedrovictorbahiapinheiro19@gmail.com"
+                    class="contact-item__value"
+                  >
+                    pedrovictorbahiapinheiro19@gmail.com
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-copy-email="pedrovictorbahiapinheiro19@gmail.com"
+                  aria-label="Copiar e-mail"
+                  title="Copiar e-mail"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <a
+                href="https://www.linkedin.com/in/pedro-victor-bahia-pinheiro-3b1025374/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-item card contact-item--link"
+              >
+                <div class="contact-item__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                  </svg>
+                </div>
+                <div class="contact-item__content">
+                  <span class="contact-item__label">LinkedIn</span>
+                  <span class="contact-item__value">Pedro Victor Bahia Pinheiro</span>
+                </div>
+                <span class="contact-item__arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href="https://github.com/zFearX"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-item card contact-item--link"
+              >
+                <div class="contact-item__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0.297C5.37 0.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                  </svg>
+                </div>
+                <div class="contact-item__content">
+                  <span class="contact-item__label">GitHub</span>
+                  <span class="contact-item__value">github.com/zFearX</span>
+                </div>
+                <span class="contact-item__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <form
+            class="contact-form card reveal reveal--delay"
+            id="contactForm"
+            action="https://formsubmit.co/pedrovictorbahiapinheiro19@gmail.com"
+            method="POST"
+            novalidate
+          >
+            <!-- Campo anti-spam invisível (honeypot) -->
+            <input
+              type="text"
+              name="_honey"
+              class="sr-honey"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
+
+            <div class="form-group">
+              <label for="name">Seu nome</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Ex.: Maria Silva"
+                required
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Seu e-mail</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="voce@exemplo.com"
+                required
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Assunto</label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="Projeto, oportunidade ou parceria"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Mensagem</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                placeholder="Conte um pouco sobre o que você precisa..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--lg btn--full" id="contactSubmitBtn">
+              <span id="contactSubmitLabel">Enviar mensagem</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z"></path>
+                <path d="M22 2 11 13"></path>
+              </svg>
+            </button>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+
+            <p class="form-hint" id="formHint">
+              A mensagem é enviada diretamente para o meu e-mail — sem precisar sair da página.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand__mark brand__mark--sm">PV</span>
+        <p>&copy; <span id="currentYear">2026</span> Pedro Victor Bahia. Feito com dedicação e código limpo.</p>
+      </div>
+
+      <div class="footer__links">
+        <a href="#inicio">Início</a>
+        <a href="#projetos">Projetos</a>
+        <a href="curriculo.html">Currículo</a>
+        <a href="https://github.com/zFearX" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/pedro-victor-bahia-pinheiro-3b1025374/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão voltar ao topo -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <!-- Modal de detalhes dos projetos -->
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog card">
+      <button type="button" class="modal__close" data-close-modal aria-label="Fechar janela">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+
+      <div class="modal__header">
+        <span class="badge badge--indigo" id="modalCategory">Categoria</span>
+        <h3 class="modal__title" id="modalTitle">Nome do Projeto</h3>
+        <p class="modal__subtitle" id="modalSubtitle"></p>
+      </div>
+
+      <div class="modal__media" id="modalMedia" hidden>
+        <img src="" alt="" id="modalImage" />
+      </div>
+
+      <div class="modal__content">
+        <div class="modal__block">
+          <h4>Sobre o projeto</h4>
+          <p id="modalDescription"></p>
+        </div>
+
+        <div class="modal__block">
+          <h4>Principais destaques</h4>
+          <ul class="modal__list" id="modalHighlights"></ul>
+        </div>
+
+        <div class="modal__block">
+          <h4>Tecnologias utilizadas</h4>
+          <ul class="project-card__tags" id="modalTags"></ul>
+        </div>
+      </div>
+
+      <div class="modal__footer">
+        <a
+          href="https://github.com/zFearX"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary"
+          id="modalRepoLink"
+        >
+          Ver no GitHub ↗
+        </a>
+        <button type="button" class="btn btn--ghost" data-close-modal>Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
