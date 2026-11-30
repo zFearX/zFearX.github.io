@@ -4,8 +4,10 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeaderAndScroll();
+  initScrollProgress();
   initMobileMenu();
   initCursorSpotlight();
+  initCardSpotlight();
   initTypingEffect();
   initCodeTabs();
   initScrollReveal();
@@ -61,17 +63,18 @@ const PROJECTS_DATA = {
     category: 'Game Dev • Roblox',
     badgeClass: 'badge--violet',
     title: 'The Shaft',
-    subtitle: 'Experiência interativa desenvolvida na plataforma Roblox com Lua',
-    image: null,
-    imageAlt: '',
+    subtitle: 'Jogo cooperativo de terror e sobrevivência no Roblox (Sector 00 ao Andar -50)',
+    image: 'assets/project-the-shaft.jpg',
+    imageAlt: 'Lobby industrial Sector 00 do jogo The Shaft no Roblox',
     description:
-      'Jogo desenvolvido no Roblox Studio utilizando Lua, unindo criatividade, lógica de programação voltada para games e ambientação imersiva. O projeto exercita controle de eventos, interações em tempo real e design de experiência do jogador.',
+      'Experiência autoral de survival horror cooperativo desenvolvida no Roblox Studio com Luau e assets 3D customizados no Blender. Os jogadores embarcam em elevadores Solo, Duo, Squad (até 4 jogadores) ou Endless Shaft enfrentando 10 entidades e eventos de lockdown na descida até o andar -50.',
     highlights: [
-      'Scripts de mecânicas e interações criados em Lua no Roblox Studio',
-      'Construção de ambientação imersiva voltada para engajamento do jogador',
-      'Aplicação prática de lógica orientada a eventos e estados de jogo'
+      'Sistemas completos em Luau: descida cooperativa por andares, eventos de Siren Lockdown, bestiário de 10 entidades e badges',
+      'Chefes e monstros 3D próprios modelados e rigados no Blender com texturas PBR SurfaceAppearance (ex.: Furnace Butcher com 33 ossos)',
+      'Economia de Scrap Metal, loja de lanternas/upgrades, locker de troféus, fitas forenses e HUD customizada',
+      'Iluminação atmosférica industrial e foco em performance dentro dos limites de malha do Roblox'
     ],
-    tags: ['Lua', 'Roblox Studio', 'Game Design', 'Lógica de Programação'],
+    tags: ['Lua / Luau', 'Roblox Studio', 'Blender 3D', 'PBR', 'Game UI', 'Sistemas Co-op'],
     repoUrl: 'https://github.com/zFearX'
   }
 };
@@ -94,6 +97,55 @@ function initHeaderAndScroll() {
 
   backToTop?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+/* ---------------------------------------------------------
+   1B. BARRA DE PROGRESSO DE LEITURA NO TOPO
+   --------------------------------------------------------- */
+function initScrollProgress() {
+  const bar = document.getElementById('scrollProgress');
+  if (!bar) return;
+
+  let rafId = null;
+  const update = () => {
+    rafId = null;
+    const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollHeight)) : 0;
+    bar.style.transform = `scaleX(${progress})`;
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener('resize', update, { passive: true });
+  update();
+}
+
+/* ---------------------------------------------------------
+   3B. BRILHO SPOTLIGHT NOS CARDS (ESTILO LINEAR / VERCEL)
+   --------------------------------------------------------- */
+function initCardSpotlight() {
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const cards = document.querySelectorAll('.skill-card, .project-card, .bento-card, .timeline__card');
+  cards.forEach((card) => {
+    card.addEventListener(
+      'pointermove',
+      (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--card-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--card-y', `${e.clientY - rect.top}px`);
+      },
+      { passive: true }
+    );
   });
 }
 
@@ -238,6 +290,17 @@ function initScrollReveal() {
     return;
   }
 
+  const revealVisibleNow = () => {
+    const vh = window.innerHeight || 800;
+    elements.forEach((el) => {
+      if (el.classList.contains('is-visible')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 1.05 && rect.bottom > -40) {
+        el.classList.add('is-visible');
+      }
+    });
+  };
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -247,10 +310,13 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
   );
 
   elements.forEach((el) => observer.observe(el));
+  window.addEventListener('hashchange', () => window.setTimeout(revealVisibleNow, 120));
+  window.addEventListener('load', revealVisibleNow);
+  revealVisibleNow();
 }
 
 /* ---------------------------------------------------------

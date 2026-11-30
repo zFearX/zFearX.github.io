@@ -34,6 +34,9 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <!-- Barra de progresso de leitura -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- Fundo ambiente sutil -->
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow bg-glow--primary" aria-hidden="true"></div>
@@ -744,18 +747,24 @@
 
           <!-- PROJETO 3: THE SHAFT (ROBLOX) -->
           <article class="project-card card reveal" data-category="games">
-            <div class="project-preview project-preview--shaft" aria-hidden="true">
-              <div class="mockup-shaft">
-                <div class="shaft-beam"></div>
-                <div class="shaft-hud">
-                  <span class="shaft-badge">ROBLOX EXPERIENCE</span>
-                  <strong>THE SHAFT</strong>
-                  <div class="shaft-bar">
-                    <span></span>
-                  </div>
+            <button
+              type="button"
+              class="project-preview project-preview--shot project-preview--shaft"
+              data-open-project="the-shaft"
+              aria-label="Abrir detalhes do jogo The Shaft"
+            >
+              <div class="browser-frame browser-frame--center">
+                <div class="browser-frame__bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <small>The Shaft // Sector 00 — Roblox Studio</small>
                 </div>
+                <img
+                  src="assets/project-the-shaft.jpg"
+                  alt="Lobby real do jogo The Shaft no Roblox mostrando o Sector 00, elevadores cooperativos e tanque de contenção"
+                  loading="lazy"
+                />
               </div>
-            </div>
+            </button>
 
             <div class="project-card__body">
               <div class="project-card__meta">
@@ -764,15 +773,16 @@
               </div>
               <h3 class="project-card__title">The Shaft</h3>
               <p class="project-card__desc">
-                Jogo desenvolvido na plataforma Roblox utilizando Lua, explorando ambientação
-                imersiva, sistemas de gameplay personalizados e lógica de interação criada sob
-                medida no Roblox Studio.
+                Jogo cooperativo de terror e sobrevivência no Roblox (Solo, Duo, Squad e modo
+                Endless até o andar -50), com 10 entidades, chefes 3D customizados (Blender PBR),
+                eventos de lockdown, economia de sucata, bestiário, badges e HUD própria em Luau.
               </p>
 
               <ul class="project-card__tags">
-                <li>Lua</li>
+                <li>Lua / Luau</li>
                 <li>Roblox Studio</li>
-                <li>Game Logic</li>
+                <li>Blender 3D</li>
+                <li>Game UI</li>
               </ul>
 
               <div class="project-card__actions">

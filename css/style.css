@@ -105,6 +105,22 @@ ul {
   margin-inline: auto;
 }
 
+/* ================= BARRA DE PROGRESSO DE LEITURA ================= */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  z-index: 160;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: var(--gradient-brand);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+  will-change: transform;
+}
+
 /* ================= FUNDO AMBIENTE ================= */
 .bg-grid {
   position: fixed;
@@ -159,6 +175,7 @@ ul {
 
 /* ================= COMPONENTES REUTILIZÁVEIS ================= */
 .card {
+  position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -166,6 +183,44 @@ ul {
   -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--shadow-card);
   transition: border-color var(--transition), transform var(--transition), background var(--transition);
+}
+
+/* Efeito spotlight sutil nos cards interativos (estilo Linear / Vercel) */
+.skill-card::before,
+.project-card::before,
+.bento-card::before,
+.timeline__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    360px circle at var(--card-x, 50%) var(--card-y, 50%),
+    rgba(129, 140, 248, 0.14),
+    rgba(34, 211, 238, 0.05) 45%,
+    transparent 72%
+  );
+  z-index: 1;
+}
+
+.skill-card:hover::before,
+.project-card:hover::before,
+.bento-card:hover::before,
+.timeline__card:hover::before {
+  opacity: 1;
+}
+
+.bento-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-card,
+.timeline__card {
+  overflow: hidden;
 }
 
 .text-gradient {
@@ -1313,6 +1368,10 @@ ul {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top center;
+}
+
+.browser-frame--center img {
+  object-position: center center;
 }
 
 .project-card--featured .project-preview {
