@@ -91,7 +91,7 @@
       min-height: 297mm;
       margin: 0 auto;
       background: var(--surface);
-      padding: 13mm 15mm 12mm;
+      padding: 11mm 14mm 10mm;
       box-shadow: 0 28px 65px -20px rgba(0, 0, 0, 0.65);
       border-radius: 6px;
       position: relative;
@@ -169,7 +169,7 @@
 
     /* Seções */
     .cv-section {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .cv-section:last-child {
@@ -420,14 +420,24 @@
 
       <article class="cv-item">
         <div class="cv-item-head">
+          <span class="cv-item-title">SecCheck — Workbench Client-Side de Auditoria de Segurança Web</span>
+          <span class="cv-item-date">Demo ao Vivo • CI/CD</span>
+        </div>
+        <p class="cv-item-tech">React 19 • TypeScript • Tailwind CSS • Web Crypto API • Vitest • GitHub Actions</p>
+        <ul class="cv-list">
+          <li>Auditoria de senhas (entropia, detecção de leetspeak, verificação HIBP via k-Anonymity e gerador CSPRNG), inspetor JWT com verificação real HS256, analisador OWASP de headers HTTP (nota A+ a F + snippets) e integridade SHA-256/512 com 11 testes unitários Vitest.</li>
+        </ul>
+      </article>
+
+      <article class="cv-item">
+        <div class="cv-item-head">
           <span class="cv-item-title">FearAI Remote — Acesso Remoto Seguro &amp; Assistente com IA</span>
           <span class="cv-item-date">Projeto Autoral</span>
         </div>
         <p class="cv-item-tech">Python • PySide6 • FastAPI • WebSockets • JavaScript • HTML/CSS • SQLite • Tailscale • Vosk</p>
         <ul class="cv-list">
-          <li>Desenvolvimento de plataforma completa (desktop Windows + cliente web/mobile) para visualização de tela e controle remoto do PC via smartphone, funcionando mesmo fora da mesma rede Wi-Fi.</li>
-          <li>Implementação de acesso externo seguro via Tailscale Serve (HTTPS) e arquitetura experimental de relay próprio com QR Code de uso único e criptografia ponta a ponta (E2EE), sem abertura de portas no roteador.</li>
-          <li>Integração de dashboard em tempo real (CPU, RAM e rede), histórico em SQLite, botão de emergência ("PARAR TUDO"), controle por Win32 SendInput e assistente de voz/automação pt-BR com IA e aprovação local.</li>
+          <li>Plataforma desktop Windows + cliente web/mobile para visualização de tela e controle remoto do PC via smartphone fora da rede Wi-Fi (Tailscale HTTPS e relay próprio com QR Code e E2EE), sem abertura de portas no roteador.</li>
+          <li>Dashboard em tempo real (CPU, RAM e rede), histórico em SQLite, parada de emergência ("PARAR TUDO"), controle Win32 SendInput e assistente de voz/automação pt-BR com IA e aprovação local.</li>
         </ul>
       </article>
 
@@ -479,13 +489,13 @@
         <h2 class="cv-section-title">Competências Técnicas</h2>
 
         <div class="skill-group">
-          <strong>Front-end:</strong> HTML5, CSS3, JavaScript (ES6+), Vue 3, Vite, Design Responsivo, UI/UX.
+          <strong>Front-end:</strong> HTML5, CSS3, JavaScript (ES6+), TypeScript, React, Vue 3, Tailwind CSS, Vite.
         </div>
         <div class="skill-group">
-          <strong>Back-end &amp; Scripting:</strong> Node.js, Express, Python, FastAPI, WebSockets, Lua.
+          <strong>Back-end &amp; Scripting:</strong> Node.js, Express, Python, FastAPI, WebSockets, Lua (Luau).
         </div>
         <div class="skill-group">
-          <strong>Dados &amp; Segurança:</strong> MySQL, SQLite, APIs REST, JWT, Git/GitHub, Fundamentos de Cyber Security.
+          <strong>Dados, Testes &amp; Segurança:</strong> MySQL, SQLite, JWT, Web Crypto, Vitest, Git/GitHub, Cyber Security.
         </div>
         <div class="pill-row">
           <span class="pill">Proatividade</span>

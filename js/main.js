@@ -41,6 +41,25 @@ const PROJECTS_DATA = {
     tags: ['Python', 'PySide6', 'FastAPI', 'WebSockets', 'JavaScript', 'SQLite', 'Tailscale', 'Vosk (IA)'],
     repoUrl: 'https://github.com/zFearX/fearai-remote'
   },
+  seccheck: {
+    category: 'Demo ao Vivo • Cyber Security',
+    badgeClass: 'badge--emerald',
+    title: 'SecCheck',
+    subtitle: 'Workbench client-side de auditoria de segurança web (React + TypeScript + Web Crypto)',
+    image: 'assets/project-seccheck.png',
+    imageAlt: 'Interface real do SecCheck mostrando auditoria de senhas e k-Anonymity',
+    description:
+      'Aplicação web 100% client-side desenvolvida em React 19, TypeScript estrito e Tailwind CSS para auditoria prática de segurança defensiva sem enviar nenhum dado sensível para servidores externos. Inclui suíte de testes unitários em Vitest e deploy contínuo via GitHub Actions.',
+    highlights: [
+      'Auditor de senhas com entropia efetiva, detecção de leetspeak, verificação de vazamentos via API HIBP por k-Anonymity (só 5 chars do SHA-1) e gerador CSPRNG sem viés',
+      'Inspetor JWT com decodificação UTF-8, detecção de alg="none", PII exposta, path traversal em kid e verificação criptográfica real HS256 via Web Crypto',
+      'Analisador OWASP de cabeçalhos HTTP (nota A+ a F), detecção de fingerprinting (Server / X-Powered-By) e snippets de hardening para Nginx, Express e Caddy',
+      'Calculadora de hashes SHA-256/384/512/SHA-1 para textos e arquivos locais com comparador de integridade em tempo constante + 11 testes unitários Vitest'
+    ],
+    tags: ['React 19', 'TypeScript', 'Tailwind CSS', 'Web Crypto API', 'Vitest', 'GitHub Actions'],
+    demoUrl: 'https://zfearx.github.io/seccheck/',
+    repoUrl: 'https://github.com/zFearX/seccheck'
+  },
   'bella-gata': {
     category: 'Web • Full-Stack',
     badgeClass: 'badge--indigo',
@@ -393,6 +412,7 @@ function initProjectModal() {
   const modalDescription = document.getElementById('modalDescription');
   const modalHighlights = document.getElementById('modalHighlights');
   const modalTags = document.getElementById('modalTags');
+  const modalDemoLink = document.getElementById('modalDemoLink');
   const modalRepoLink = document.getElementById('modalRepoLink');
 
   let lastFocused = null;
@@ -433,6 +453,17 @@ function initProjectModal() {
       li.textContent = tag;
       modalTags.appendChild(li);
     });
+
+    if (modalDemoLink) {
+      if (project.demoUrl) {
+        modalDemoLink.href = project.demoUrl;
+        modalDemoLink.hidden = false;
+        modalRepoLink.className = 'btn btn--ghost';
+      } else {
+        modalDemoLink.hidden = true;
+        modalRepoLink.className = 'btn btn--primary';
+      }
+    }
 
     modalRepoLink.href = project.repoUrl;
 

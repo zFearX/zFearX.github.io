@@ -257,7 +257,7 @@
     <span class="c-str">"Inteligência Artificial (SENAI 20h)"</span>,
     <span class="c-str">"Cyber Security"</span>
   <span class="c-br">]</span>,
-  <span class="c-prop">"projetosAtivos"</span>: <span class="c-num">3</span>,
+  <span class="c-prop">"projetosAtivos"</span>: <span class="c-num">4</span>,
   <span class="c-prop">"disponivelParaDesafios"</span>: <span class="c-kw">true</span>,
   <span class="c-prop">"objetivo"</span>: <span class="c-str">"Unir código, design e IA"</span>
 <span class="c-br">}</span></code></pre>
@@ -587,10 +587,12 @@
         <div class="interest-bar card reveal">
           <div class="interest-bar__label">Ecossistema &amp; Estudos:</div>
           <div class="interest-bar__tags">
+            <span class="tech-pill">React &amp; TypeScript</span>
+            <span class="tech-pill">Tailwind CSS</span>
             <span class="tech-pill">Vue 3 &amp; Vite</span>
             <span class="tech-pill">Express &amp; FastAPI</span>
             <span class="tech-pill">MySQL &amp; SQLite</span>
-            <span class="tech-pill">WebSockets</span>
+            <span class="tech-pill">Vitest &amp; Web Crypto</span>
             <span class="tech-pill">Inteligência Artificial</span>
             <span class="tech-pill">Cyber Security</span>
             <span class="tech-pill">Git &amp; GitHub</span>
@@ -617,22 +619,18 @@
         </div>
 
         <div class="projects__grid" id="projectsGrid">
-          <!-- PROJETO 1: FEAR AI REMOTE (Destaque) -->
-          <article class="project-card project-card--featured card reveal" data-category="ia">
+          <!-- PROJETO 1: FEAR AI REMOTE -->
+          <article class="project-card card reveal" data-category="ia">
             <button
               type="button"
               class="project-preview project-preview--shot project-preview--remote"
               data-open-project="fear-ai-remote"
               aria-label="Abrir detalhes do projeto FearAI Remote"
             >
-              <div class="preview-badge-live">
-                <span class="live-dot"></span>
-                <span>Tela Real • Acesso Externo E2EE + IA</span>
-              </div>
               <div class="browser-frame">
                 <div class="browser-frame__bar" aria-hidden="true">
                   <span></span><span></span><span></span>
-                  <small>FearAI Remote — Cliente Web &amp; Mobile</small>
+                  <small>FearAI Remote — Acesso Externo E2EE + IA</small>
                 </div>
                 <img
                   src="assets/project-fearai-remote.png"
@@ -650,9 +648,8 @@
               <h3 class="project-card__title">FearAI Remote</h3>
               <p class="project-card__desc">
                 Plataforma completa de compartilhamento de tela e controle remoto do PC via celular,
-                funcionando mesmo fora da mesma rede Wi-Fi (via Tailscale HTTPS e relay próprio com
-                QR Code e criptografia ponta a ponta), com dashboard desktop em PySide6 e assistente
-                de voz/automação com IA integrada.
+                funcionando mesmo fora da mesma rede Wi-Fi (Tailscale HTTPS e relay próprio com QR Code
+                e criptografia ponta a ponta), com dashboard PySide6 e assistente de voz/IA integrada.
               </p>
 
               <ul class="project-card__tags">
@@ -684,7 +681,76 @@
             </div>
           </article>
 
-          <!-- PROJETO 2: PROJETO BELLA GATA -->
+          <!-- PROJETO 2: SECCHECK -->
+          <article class="project-card card reveal" data-category="web">
+            <button
+              type="button"
+              class="project-preview project-preview--shot project-preview--seccheck"
+              data-open-project="seccheck"
+              aria-label="Abrir detalhes do projeto SecCheck"
+            >
+              <div class="browser-frame">
+                <div class="browser-frame__bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <small>seccheck — Cyber Security Workbench (Client-Side)</small>
+                </div>
+                <img
+                  src="assets/project-seccheck.png"
+                  alt="Interface real do SecCheck mostrando auditor de senhas com entropia, leetspeak, k-Anonymity HIBP e gerador CSPRNG"
+                  loading="lazy"
+                />
+              </div>
+            </button>
+
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="badge badge--emerald">Demo ao Vivo • Cyber Security</span>
+                <span class="project-card__num">02</span>
+              </div>
+              <h3 class="project-card__title">SecCheck</h3>
+              <p class="project-card__desc">
+                Workbench 100% client-side de auditoria de segurança web em React + TypeScript:
+                entropia e vazamento de senhas via k-Anonymity (HIBP), inspetor JWT com verificação
+                real HS256, análise OWASP de headers HTTP e integridade Web Crypto (com testes Vitest).
+              </p>
+
+              <ul class="project-card__tags">
+                <li>React</li>
+                <li>TypeScript</li>
+                <li>Tailwind CSS</li>
+                <li>Web Crypto</li>
+                <li>Vitest</li>
+              </ul>
+
+              <div class="project-card__actions">
+                <a
+                  href="https://zfearx.github.io/seccheck/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--primary btn--sm"
+                >
+                  Demo ao vivo ↗
+                </a>
+                <button
+                  type="button"
+                  class="btn btn--ghost btn--sm"
+                  data-open-project="seccheck"
+                >
+                  Detalhes
+                </button>
+                <a
+                  href="https://github.com/zFearX/seccheck"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--ghost btn--sm"
+                >
+                  Repositório ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJETO 3: PROJETO BELLA GATA -->
           <article class="project-card card reveal" data-category="web">
             <button
               type="button"
@@ -708,7 +774,7 @@
             <div class="project-card__body">
               <div class="project-card__meta">
                 <span class="badge badge--indigo">Web • Full-Stack</span>
-                <span class="project-card__num">02</span>
+                <span class="project-card__num">03</span>
               </div>
               <h3 class="project-card__title">Projeto Bella Gata</h3>
               <p class="project-card__desc">
@@ -745,7 +811,7 @@
             </div>
           </article>
 
-          <!-- PROJETO 3: THE SHAFT (ROBLOX) -->
+          <!-- PROJETO 4: THE SHAFT (ROBLOX) -->
           <article class="project-card card reveal" data-category="games">
             <button
               type="button"
@@ -769,7 +835,7 @@
             <div class="project-card__body">
               <div class="project-card__meta">
                 <span class="badge badge--violet">Game Dev • Roblox</span>
-                <span class="project-card__num">03</span>
+                <span class="project-card__num">04</span>
               </div>
               <h3 class="project-card__title">The Shaft</h3>
               <p class="project-card__desc">
@@ -1051,6 +1117,16 @@
       </div>
 
       <div class="modal__footer">
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary"
+          id="modalDemoLink"
+          hidden
+        >
+          Ver demo ao vivo ↗
+        </a>
         <a
           href="https://github.com/zFearX"
           target="_blank"

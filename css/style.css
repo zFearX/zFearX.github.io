@@ -1388,6 +1388,13 @@ ul {
     #0b0f1b;
 }
 
+.project-preview--seccheck {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(16, 185, 129, 0.22), transparent 55%),
+    radial-gradient(circle at 85% 85%, rgba(34, 211, 238, 0.24), transparent 55%),
+    #080d16;
+}
+
 .preview-badge-live {
   position: absolute;
   top: 1rem;
