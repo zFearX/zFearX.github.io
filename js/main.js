@@ -75,7 +75,7 @@ const PROJECTS_DATA = {
       'Iluminação atmosférica industrial e foco em performance dentro dos limites de malha do Roblox'
     ],
     tags: ['Lua / Luau', 'Roblox Studio', 'Blender 3D', 'PBR', 'Game UI', 'Sistemas Co-op'],
-    repoUrl: 'https://github.com/zFearX'
+    repoUrl: 'https://github.com/zFearX/the-shaft'
   }
 };
 
