@@ -39,7 +39,7 @@ const PROJECTS_DATA = {
       'Assistente de voz pt-BR offline (Vosk + SAPI) e automações com IA mediante consentimento e permissões granulares'
     ],
     tags: ['Python', 'PySide6', 'FastAPI', 'WebSockets', 'JavaScript', 'SQLite', 'Tailscale', 'Vosk (IA)'],
-    repoUrl: 'https://github.com/zFearX'
+    repoUrl: 'https://github.com/zFearX/fearai-remote'
   },
   'bella-gata': {
     category: 'Web • Full-Stack',
