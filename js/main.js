@@ -60,8 +60,27 @@ const PROJECTS_DATA = {
     demoUrl: 'https://zfearx.github.io/seccheck/',
     repoUrl: 'https://github.com/zFearX/seccheck'
   },
+  'guia-yoga': {
+    category: 'Cliente • Código Privado',
+    badgeClass: 'badge--amber',
+    title: 'Guia Yoga — Leandro Campos',
+    subtitle: 'Plataforma web de estúdio, blog dinâmico e formação de professores de Yoga',
+    image: 'assets/project-guia-yoga.png',
+    imageAlt: 'Interface real do site Guia Yoga por Leandro Campos',
+    description:
+      'Projeto comercial desenvolvido sob medida para o professor Leandro Campos (Vilas do Atlântico, Lauro de Freitas - BA). Une site institucional com estética dark editorial minimalista, conversão direta para WhatsApp, blog dinâmico, área exclusiva do aluno autenticada no Supabase e automação de liberação via Edge Function (webhook Hotmart).',
+    highlights: [
+      'Design editorial escuro com tipografia Cormorant Garamond + Plus Jakarta Sans, SEO estruturado (JSON-LD) e responsividade mobile-first',
+      'Área do Aluno autenticada com Supabase (PostgreSQL + RLS) para acesso a materiais e módulos da Formação em Yoga',
+      'Integração automatizada via Supabase Edge Function para receber webhooks da Hotmart',
+      'Blog de estudos gerenciado via banco de dados e conversão direta de aulas presenciais e online via WhatsApp'
+    ],
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'Supabase', 'Edge Functions', 'Hotmart Webhook', 'SEO'],
+    demoUrl: null,
+    repoUrl: null
+  },
   'bella-gata': {
-    category: 'Web • Full-Stack',
+    category: 'Cliente • Código Privado',
     badgeClass: 'badge--indigo',
     title: 'Projeto Bella Gata',
     subtitle: 'Loja virtual de maquiagem e sistema de agendamento de studio',
@@ -76,7 +95,8 @@ const PROJECTS_DATA = {
       'Integração preparada para pagamentos online com Checkout Pro do Mercado Pago e webhooks'
     ],
     tags: ['Vue 3', 'Vite', 'HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express', 'MySQL', 'Mercado Pago'],
-    repoUrl: 'https://github.com/zFearX'
+    demoUrl: null,
+    repoUrl: null
   },
   'the-shaft': {
     category: 'Game Dev • Roblox',
@@ -414,6 +434,7 @@ function initProjectModal() {
   const modalTags = document.getElementById('modalTags');
   const modalDemoLink = document.getElementById('modalDemoLink');
   const modalRepoLink = document.getElementById('modalRepoLink');
+  const modalPrivateNote = document.getElementById('modalPrivateNote');
 
   let lastFocused = null;
 
@@ -454,18 +475,33 @@ function initProjectModal() {
       modalTags.appendChild(li);
     });
 
+    const hasDemo = Boolean(project.demoUrl);
+    const hasRepo = Boolean(project.repoUrl);
+
     if (modalDemoLink) {
-      if (project.demoUrl) {
+      if (hasDemo) {
         modalDemoLink.href = project.demoUrl;
         modalDemoLink.hidden = false;
-        modalRepoLink.className = 'btn btn--ghost';
       } else {
+        modalDemoLink.removeAttribute('href');
         modalDemoLink.hidden = true;
-        modalRepoLink.className = 'btn btn--primary';
       }
     }
 
-    modalRepoLink.href = project.repoUrl;
+    if (modalRepoLink) {
+      if (hasRepo) {
+        modalRepoLink.href = project.repoUrl;
+        modalRepoLink.hidden = false;
+        modalRepoLink.className = hasDemo ? 'btn btn--ghost' : 'btn btn--primary';
+      } else {
+        modalRepoLink.removeAttribute('href');
+        modalRepoLink.hidden = true;
+      }
+    }
+
+    if (modalPrivateNote) {
+      modalPrivateNote.hidden = hasRepo || hasDemo;
+    }
 
     modal.hidden = false;
     document.body.style.overflow = 'hidden';

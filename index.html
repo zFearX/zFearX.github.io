@@ -272,7 +272,7 @@
     <span class="c-str">"Inteligência Artificial (SENAI 20h)"</span>,
     <span class="c-str">"Cyber Security"</span>
   <span class="c-br">]</span>,
-  <span class="c-prop">"projetosAtivos"</span>: <span class="c-num">4</span>,
+  <span class="c-prop">"projetosAtivos"</span>: <span class="c-num">5</span>,
   <span class="c-prop">"disponivelParaDesafios"</span>: <span class="c-kw">true</span>,
   <span class="c-prop">"objetivo"</span>: <span class="c-str">"Unir código, design e IA"</span>
 <span class="c-br">}</span></code></pre>
@@ -607,6 +607,7 @@
             <span class="tech-pill">Vue 3 &amp; Vite</span>
             <span class="tech-pill">Express &amp; FastAPI</span>
             <span class="tech-pill">MySQL &amp; SQLite</span>
+            <span class="tech-pill">Supabase</span>
             <span class="tech-pill">Vitest &amp; Web Crypto</span>
             <span class="tech-pill">Inteligência Artificial</span>
             <span class="tech-pill">Cyber Security</span>
@@ -634,14 +635,18 @@
         </div>
 
         <div class="projects__grid" id="projectsGrid">
-          <!-- PROJETO 1: FEAR AI REMOTE -->
-          <article class="project-card card reveal" data-category="ia">
+          <!-- PROJETO 1: FEAR AI REMOTE (Destaque) -->
+          <article class="project-card project-card--featured card reveal" data-category="ia">
             <button
               type="button"
               class="project-preview project-preview--shot project-preview--remote"
               data-open-project="fear-ai-remote"
               aria-label="Abrir detalhes do projeto FearAI Remote"
             >
+              <div class="preview-badge-live">
+                <span class="live-dot"></span>
+                <span>Tela Real • Acesso Externo E2EE + IA</span>
+              </div>
               <div class="browser-frame">
                 <div class="browser-frame__bar" aria-hidden="true">
                   <span></span><span></span><span></span>
@@ -765,7 +770,60 @@
             </div>
           </article>
 
-          <!-- PROJETO 3: PROJETO BELLA GATA -->
+          <!-- PROJETO 3: GUIA YOGA — LEANDRO CAMPOS (PRIVADO) -->
+          <article class="project-card card reveal" data-category="web">
+            <button
+              type="button"
+              class="project-preview project-preview--shot project-preview--yoga"
+              data-open-project="guia-yoga"
+              aria-label="Abrir detalhes do projeto Guia Yoga"
+            >
+              <div class="browser-frame">
+                <div class="browser-frame__bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <small>Guia Yoga — Leandro Campos (Cliente)</small>
+                </div>
+                <img
+                  src="assets/project-guia-yoga.png"
+                  alt="Interface real do site Guia Yoga por Leandro Campos"
+                  loading="lazy"
+                />
+              </div>
+            </button>
+
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="badge badge--amber">Cliente • Código Privado</span>
+                <span class="project-card__num">03</span>
+              </div>
+              <h3 class="project-card__title">Guia Yoga — Leandro Campos</h3>
+              <p class="project-card__desc">
+                Plataforma completa desenvolvida sob medida para estúdio e formação de professores
+                de Yoga em Vilas do Atlântico (BA), com design editorial escuro, blog dinâmico,
+                área restrita do aluno via Supabase e integração por webhook com Hotmart.
+              </p>
+
+              <ul class="project-card__tags">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>Supabase</li>
+                <li>Hotmart Webhook</li>
+              </ul>
+
+              <div class="project-card__actions">
+                <button
+                  type="button"
+                  class="btn btn--primary btn--sm"
+                  data-open-project="guia-yoga"
+                >
+                  Ver detalhes
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJETO 4: PROJETO BELLA GATA (PRIVADO) -->
           <article class="project-card card reveal" data-category="web">
             <button
               type="button"
@@ -788,8 +846,8 @@
 
             <div class="project-card__body">
               <div class="project-card__meta">
-                <span class="badge badge--indigo">Web • Full-Stack</span>
-                <span class="project-card__num">03</span>
+                <span class="badge badge--indigo">Cliente • Código Privado</span>
+                <span class="project-card__num">04</span>
               </div>
               <h3 class="project-card__title">Projeto Bella Gata</h3>
               <p class="project-card__desc">
@@ -814,19 +872,11 @@
                 >
                   Ver detalhes
                 </button>
-                <a
-                  href="https://github.com/zFearX"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn--ghost btn--sm"
-                >
-                  GitHub ↗
-                </a>
               </div>
             </div>
           </article>
 
-          <!-- PROJETO 4: THE SHAFT (ROBLOX) -->
+          <!-- PROJETO 5: THE SHAFT (ROBLOX) -->
           <article class="project-card card reveal" data-category="games">
             <button
               type="button"
@@ -850,7 +900,7 @@
             <div class="project-card__body">
               <div class="project-card__meta">
                 <span class="badge badge--violet">Game Dev • Roblox</span>
-                <span class="project-card__num">04</span>
+                <span class="project-card__num">05</span>
               </div>
               <h3 class="project-card__title">The Shaft</h3>
               <p class="project-card__desc">
@@ -1172,6 +1222,9 @@
         >
           Ver no GitHub ↗
         </a>
+        <span class="modal__private-note" id="modalPrivateNote" hidden>
+          Código privado — projeto de cliente
+        </span>
         <button type="button" class="btn btn--ghost" data-close-modal>Fechar</button>
       </div>
     </div>
