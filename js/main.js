@@ -61,7 +61,7 @@ const PROJECTS_DATA = {
     repoUrl: 'https://github.com/zFearX/seccheck'
   },
   'guia-yoga': {
-    category: 'Cliente • Código Privado',
+    category: 'Cliente • Site no Ar (Código Privado)',
     badgeClass: 'badge--amber',
     title: 'Guia Yoga — Leandro Campos',
     subtitle: 'Plataforma web de estúdio, blog dinâmico e formação de professores de Yoga',
@@ -76,7 +76,8 @@ const PROJECTS_DATA = {
       'Blog de estudos gerenciado via banco de dados e conversão direta de aulas presenciais e online via WhatsApp'
     ],
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Supabase', 'Edge Functions', 'Hotmart Webhook', 'SEO'],
-    demoUrl: null,
+    demoUrl: 'https://guiayoga.com.br/',
+    demoLabel: 'Visitar site ↗',
     repoUrl: null
   },
   'bella-gata': {
@@ -481,6 +482,7 @@ function initProjectModal() {
     if (modalDemoLink) {
       if (hasDemo) {
         modalDemoLink.href = project.demoUrl;
+        modalDemoLink.textContent = project.demoLabel || 'Ver demo ao vivo ↗';
         modalDemoLink.hidden = false;
       } else {
         modalDemoLink.removeAttribute('href');
@@ -500,7 +502,7 @@ function initProjectModal() {
     }
 
     if (modalPrivateNote) {
-      modalPrivateNote.hidden = hasRepo || hasDemo;
+      modalPrivateNote.hidden = hasRepo;
     }
 
     modal.hidden = false;
