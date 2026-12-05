@@ -91,7 +91,7 @@
       min-height: 297mm;
       margin: 0 auto;
       background: var(--surface);
-      padding: 11mm 14mm 10mm;
+      padding: 10mm 13.5mm 9mm;
       box-shadow: 0 28px 65px -20px rgba(0, 0, 0, 0.65);
       border-radius: 6px;
       position: relative;
@@ -169,7 +169,7 @@
 
     /* Seções */
     .cv-section {
-      margin-bottom: 10px;
+      margin-bottom: 8.5px;
     }
 
     .cv-section:last-child {
@@ -178,7 +178,7 @@
 
     .cv-section-title {
       font-family: 'Space Grotesk', system-ui, sans-serif;
-      font-size: 9.4pt;
+      font-size: 9.2pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.09em;
@@ -186,7 +186,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 7px;
+      margin-bottom: 5.5px;
     }
 
     .cv-section-title::after {
@@ -197,14 +197,14 @@
     }
 
     .cv-summary {
-      font-size: 9pt;
+      font-size: 8.75pt;
       color: var(--ink-soft);
       text-align: justify;
     }
 
     /* Itens de experiência / projetos / educação */
     .cv-item {
-      margin-bottom: 9px;
+      margin-bottom: 7px;
     }
 
     .cv-item:last-child {
@@ -443,13 +443,23 @@
 
       <article class="cv-item">
         <div class="cv-item-head">
+          <span class="cv-item-title">Guia Yoga — Plataforma de Estúdio, Blog &amp; Formação (<a href="https://guiayoga.com.br/" style="color: var(--accent); text-decoration: none;">guiayoga.com.br</a>)</span>
+          <span class="cv-item-date">Cliente • Em Produção</span>
+        </div>
+        <p class="cv-item-tech">HTML5 • CSS3 • JavaScript • Supabase (PostgreSQL / Auth / RLS) • Edge Functions • Hotmart Webhook</p>
+        <ul class="cv-list">
+          <li>Site comercial em produção com design editorial escuro, SEO estruturado (JSON-LD), blog dinâmico, Área do Aluno autenticada no Supabase e automação de acesso via Edge Function (webhook Hotmart).</li>
+        </ul>
+      </article>
+
+      <article class="cv-item">
+        <div class="cv-item-head">
           <span class="cv-item-title">Bella Gata — E-commerce de Maquiagem &amp; Agendamento de Studio</span>
           <span class="cv-item-date">Projeto Comercial</span>
         </div>
         <p class="cv-item-tech">Vue 3 • Vite • HTML5 • CSS3 • JavaScript • Node.js • Express • MySQL • JWT • Mercado Pago</p>
         <ul class="cv-list">
-          <li>Construção da interface responsiva para loja virtual de beleza e agendamento de serviços, com catálogo filtrável, favoritos, busca, tema claro/escuro e fluxo de conta do cliente.</li>
-          <li>Desenvolvimento de API REST com autenticação JWT, recuperação de senha, integração com Checkout Pro do Mercado Pago e painel administrativo para gestão de produtos, estoque, pedidos, banners e agenda.</li>
+          <li>Loja virtual responsiva e painel administrativo completo (estoque, pedidos, promoções, banners e agenda), com API REST, autenticação JWT, recuperação de senha e Checkout Pro do Mercado Pago.</li>
         </ul>
       </article>
 
@@ -495,7 +505,7 @@
           <strong>Back-end &amp; Scripting:</strong> Node.js, Express, Python, FastAPI, WebSockets, Lua (Luau).
         </div>
         <div class="skill-group">
-          <strong>Dados, Testes &amp; Segurança:</strong> MySQL, SQLite, JWT, Web Crypto, Vitest, Git/GitHub, Cyber Security.
+          <strong>Dados, Testes &amp; Segurança:</strong> Supabase, MySQL, SQLite, JWT, Web Crypto, Vitest, Git/GitHub, Cyber Security.
         </div>
         <div class="pill-row">
           <span class="pill">Proatividade</span>
