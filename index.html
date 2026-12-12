@@ -261,7 +261,7 @@
   <span class="c-prop">tecnico</span>: <span class="c-str">"ADS — SENAI (Concluído)"</span>,
   <span class="c-prop">graduacao</span>: <span class="c-str">"IA &amp; Dados — UNIME"</span>,
   <span class="c-prop">stack</span>: <span class="c-br">[</span>
-    <span class="c-str">"React"</span>, <span class="c-str">"TypeScript"</span>, <span class="c-str">"Vue 3"</span>,
+    <span class="c-str">"React"</span>, <span class="c-str">"TypeScript"</span>, <span class="c-str">"Flutter"</span>,
     <span class="c-str">"Node.js"</span>, <span class="c-str">"Python"</span>, <span class="c-str">"Lua"</span>
   <span class="c-br">]</span>
 <span class="c-br">}</span>;</code></pre>
@@ -272,7 +272,7 @@
     <span class="c-str">"IA &amp; Ciência de Dados (UNIME)"</span>,
     <span class="c-str">"Cyber Security (Cisco NetAcad)"</span>
   <span class="c-br">]</span>,
-  <span class="c-prop">"projetosAtivos"</span>: <span class="c-num">5</span>,
+  <span class="c-prop">"projetosAtivos"</span>: <span class="c-num">6</span>,
   <span class="c-prop">"disponivelParaDesafios"</span>: <span class="c-kw">true</span>,
   <span class="c-prop">"objetivo"</span>: <span class="c-str">"Unir código, design, IA e segurança"</span>
 <span class="c-br">}</span></code></pre>
@@ -618,6 +618,7 @@
           <div class="interest-bar__label">Ecossistema &amp; Estudos:</div>
           <div class="interest-bar__tags">
             <span class="tech-pill">React &amp; TypeScript</span>
+            <span class="tech-pill">Flutter &amp; Dart</span>
             <span class="tech-pill">Tailwind CSS</span>
             <span class="tech-pill">Vue 3 &amp; Vite</span>
             <span class="tech-pill">Express &amp; FastAPI</span>
@@ -651,7 +652,82 @@
         </div>
 
         <div class="projects__grid" id="projectsGrid">
-          <!-- PROJETO 1: FEAR AI REMOTE (Destaque) -->
+          <!-- PROJETO 1: ZYNK MUSIC (Destaque) -->
+          <article class="project-card project-card--featured card reveal" data-category="ia">
+            <button
+              type="button"
+              class="project-preview project-preview--shot project-preview--zynk"
+              data-open-project="zynk-music"
+              aria-label="Abrir detalhes do projeto Zynk Music"
+            >
+              <div class="preview-badge-live">
+                <span class="live-dot"></span>
+                <span>Site Oficial • Windows &amp; Android (Flutter)</span>
+              </div>
+              <div class="browser-frame">
+                <div class="browser-frame__bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <small>zynk-music.onrender.com — Player Multiplataforma</small>
+                </div>
+                <img
+                  src="assets/project-zynk-music.png"
+                  alt="Site oficial e preview do Zynk Music mostrando player nativo, letras sincronizadas, sala Zynk Jam e Discord Rich Presence"
+                  loading="lazy"
+                />
+              </div>
+            </button>
+
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="badge badge--cyan">Destaque • App Multiplataforma</span>
+                <span class="project-card__num">01</span>
+              </div>
+              <h3 class="project-card__title">Zynk Music</h3>
+              <p class="project-card__desc">
+                Player de música nativo multiplataforma em Flutter para Windows (.exe) e Android
+                (.apk), com busca ao vivo, perfis de artistas, letras sincronizadas estilo karaoke
+                (50fps), salas Zynk Jam em tempo real, Discord Rich Presence, 10 temas, Recap
+                estilo Stories, Google OAuth e Cloud Sync.
+              </p>
+
+              <ul class="project-card__tags">
+                <li>Flutter</li>
+                <li>Dart</li>
+                <li>Riverpod</li>
+                <li>SQLite</li>
+                <li>Node.js</li>
+                <li>Discord RPC</li>
+              </ul>
+
+              <div class="project-card__actions">
+                <a
+                  href="https://zynk-music.onrender.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--primary btn--sm"
+                >
+                  Site oficial ↗
+                </a>
+                <button
+                  type="button"
+                  class="btn btn--ghost btn--sm"
+                  data-open-project="zynk-music"
+                >
+                  Detalhes
+                </button>
+                <a
+                  href="https://github.com/zFearX/zynk-music"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--ghost btn--sm"
+                >
+                  Repositório ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJETO 2: FEAR AI REMOTE (Destaque) -->
           <article class="project-card project-card--featured card reveal" data-category="ia">
             <button
               type="button"
@@ -679,7 +755,7 @@
             <div class="project-card__body">
               <div class="project-card__meta">
                 <span class="badge badge--cyan">Destaque • IA &amp; Software</span>
-                <span class="project-card__num">01</span>
+                <span class="project-card__num">02</span>
               </div>
               <h3 class="project-card__title">FearAI Remote</h3>
               <p class="project-card__desc">
@@ -741,7 +817,7 @@
             <div class="project-card__body">
               <div class="project-card__meta">
                 <span class="badge badge--emerald">Demo ao Vivo • Cyber Security</span>
-                <span class="project-card__num">02</span>
+                <span class="project-card__num">03</span>
               </div>
               <h3 class="project-card__title">SecCheck</h3>
               <p class="project-card__desc">
@@ -810,7 +886,7 @@
             <div class="project-card__body">
               <div class="project-card__meta">
                 <span class="badge badge--amber">Cliente • Site no Ar</span>
-                <span class="project-card__num">03</span>
+                <span class="project-card__num">04</span>
               </div>
               <h3 class="project-card__title">Guia Yoga — Leandro Campos</h3>
               <p class="project-card__desc">
@@ -871,7 +947,7 @@
             <div class="project-card__body">
               <div class="project-card__meta">
                 <span class="badge badge--indigo">TCC Aprovado • SENAI</span>
-                <span class="project-card__num">04</span>
+                <span class="project-card__num">05</span>
               </div>
               <h3 class="project-card__title">Projeto Bella Gata</h3>
               <p class="project-card__desc">
@@ -925,7 +1001,7 @@
             <div class="project-card__body">
               <div class="project-card__meta">
                 <span class="badge badge--violet">Game Dev • Roblox</span>
-                <span class="project-card__num">05</span>
+                <span class="project-card__num">06</span>
               </div>
               <h3 class="project-card__title">The Shaft</h3>
               <p class="project-card__desc">

@@ -1404,6 +1404,13 @@ ul {
 }
 
 /* Mockup 1: Fear AI Remote */
+.project-preview--zynk {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0, 229, 255, 0.24), transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(157, 107, 255, 0.28), transparent 55%),
+    #070a14;
+}
+
 .project-preview--remote {
   background:
     radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.22), transparent 55%),

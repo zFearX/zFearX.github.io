@@ -23,6 +23,26 @@ document.addEventListener('DOMContentLoaded', () => {
    DADOS DOS PROJETOS (edite aqui para atualizar o modal!)
    --------------------------------------------------------- */
 const PROJECTS_DATA = {
+  'zynk-music': {
+    category: 'Destaque • App Multiplataforma (Flutter)',
+    badgeClass: 'badge--cyan',
+    title: 'Zynk Music',
+    subtitle: 'Player de música nativo para Windows (.exe) e Android (.apk) com Zynk Jam, letras 50fps e Discord RPC',
+    image: 'assets/project-zynk-music.png',
+    imageAlt: 'Site oficial e preview do Zynk Music com player, letras sincronizadas e sala Zynk Jam',
+    description:
+      'Player de música nativo multiplataforma desenvolvido em Flutter (Dart, Riverpod, GoRouter, SQLite e media_kit) com backend próprio em Node.js hospedado no Render. Combina a organização de biblioteca e visual do Spotify com descoberta instantânea, sincronização em tempo real com amigos e instaladores oficiais para Windows x64 e Android.',
+    highlights: [
+      'Busca ao vivo, perfis completos de artistas com cor ambiente dinâmica, importação de playlists do YouTube e suporte a áudio local (MP3, FLAC, M4A, WAV, OGG e AAC)',
+      'Letras sincronizadas estilo karaoke (50fps) com auto-scroll suave e clique em qualquer verso para pular na música',
+      'Zynk Jam (salas ZYNK-XXXX sincronizadas em tempo real com fila colaborativa) + Discord Rich Presence automático no Windows com capa e barra de tempo ao vivo',
+      '10 temas profissionais, Recap estilo Stories, login Google OAuth 2.0 com Cloud Sync e atualizador automático com Patch Notes integrado'
+    ],
+    tags: ['Flutter', 'Dart', 'Riverpod', 'GoRouter', 'SQLite', 'Node.js', 'Discord RPC', 'Google OAuth', 'Windows & Android'],
+    demoUrl: 'https://zynk-music.onrender.com',
+    demoLabel: 'Site oficial ↗',
+    repoUrl: 'https://github.com/zFearX/zynk-music'
+  },
   'fear-ai-remote': {
     category: 'Destaque • IA & Software',
     badgeClass: 'badge--cyan',
