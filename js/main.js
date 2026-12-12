@@ -81,21 +81,21 @@ const PROJECTS_DATA = {
     repoUrl: null
   },
   'bella-gata': {
-    category: 'Cliente • Código Privado',
+    category: 'TCC Aprovado • SENAI (Privado)',
     badgeClass: 'badge--indigo',
     title: 'Projeto Bella Gata',
-    subtitle: 'Loja virtual de maquiagem e sistema de agendamento de studio',
+    subtitle: 'E-commerce de maquiagem, agendamento de studio e acessibilidade WCAG 2.1',
     image: 'assets/project-bella-gata.png',
     imageAlt: 'Página inicial real do site Bella Gata Beleza e Estética',
     description:
-      'Plataforma web completa desenvolvida para a marca Bella Gata, unindo e-commerce de produtos de beleza e agendamento de serviços no studio. O projeto combina uma vitrine responsiva moderna em Vue 3 + Vite com uma API REST em Node.js, Express e MySQL.',
+      'Plataforma web full-stack aprovada como Trabalho de Conclusão de Curso (TCC) de Análise e Desenvolvimento de Sistemas no SENAI. Une e-commerce de beleza, consultor virtual e agendamento de serviços no studio com Vue 3 + Vite no front-end e Node.js + Express + MySQL no back-end.',
     highlights: [
-      'Vitrine responsiva em Vue 3 + Vite com catálogo filtrável, busca, favoritos, tema claro/escuro e fluxo de conta do cliente',
-      'Painel administrativo completo para gerenciar produtos, estoque, pedidos, promoções, banners, notificações e agenda',
-      'Backend em Node.js + Express + MySQL com autenticação JWT e recuperação de senha via e-mail (Nodemailer)',
-      'Integração preparada para pagamentos online com Checkout Pro do Mercado Pago e webhooks'
+      'Acessibilidade digital completa (WCAG 2.1, eMAG e Libras): Skip Links, atalhos Alt+0..4, Alto Contraste AAA, filtros de daltonismo, modo dislexia, guia de leitura, leitura em voz alta (pt-BR), VLibras e Declaração de Acessibilidade',
+      'Vitrine responsiva em Vue 3 + Vite com busca, filtros, seleção de tonalidades, Consultor Virtual, sacola persistente com trava de estoque e agendamento de horários no Studio',
+      'Painel administrativo completo (produtos, estoque com alerta de validade, pedidos, promoções, banners e agenda) + API segura com JWT, bcryptjs, rate limit, queries parametrizadas e Checkout Mercado Pago',
+      'Validado com suíte de 48 testes automatizados aprovados (36 no Front-end e 12 no Back-end)'
     ],
-    tags: ['Vue 3', 'Vite', 'HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express', 'MySQL', 'Mercado Pago'],
+    tags: ['Vue 3', 'Vite', 'Node.js', 'Express', 'MySQL', 'WCAG 2.1 / VLibras', 'JWT', 'Mercado Pago', '48 Testes'],
     demoUrl: null,
     repoUrl: null
   },
