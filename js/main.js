@@ -607,7 +607,7 @@ function initContactForm() {
   const statusEl = document.getElementById('formStatus');
   if (!form) return;
 
-  const RECIPIENT = 'pedrovictorbahiapinheiro19@gmail.com';
+  const RECIPIENT = 'pedrovictorbahia.dev@gmail.com';
   const ENDPOINT = `https://formsubmit.co/ajax/${RECIPIENT}`;
 
   const setStatus = (type, html) => {
@@ -696,7 +696,7 @@ function initContactForm() {
       if (serverMsg.toLowerCase().includes('activat')) {
         setStatus(
           'info',
-          'Ativação pendente: o FormSubmit enviou um e-mail de confirmação para <strong>pedrovictorbahiapinheiro19@gmail.com</strong>. Clique em <strong>Activate Form</strong> (confira também o Spam) e teste novamente!'
+          'Ativação pendente: o FormSubmit enviou um e-mail de confirmação para <strong>pedrovictorbahia.dev@gmail.com</strong>. Clique em <strong>Activate Form</strong> (confira também o Spam) e teste novamente!'
         );
         showToast('Confira seu Gmail para ativar o formulário!');
         return;
